@@ -5,7 +5,6 @@
 #include "fixedincome/market/FRAHelper.h"
 #include "fixedincome/market/SwapHelper.h"
 #include "fixedincome/curves/CurveBootstrapper.h"
-#include "fixedincome/pricing/OISPricer.h"
 #include <vector>
 #include <cmath>
 #include <iostream>

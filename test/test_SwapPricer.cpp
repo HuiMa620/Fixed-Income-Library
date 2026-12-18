@@ -139,6 +139,85 @@ int main()
 		<< SwapPricer::presentValue(SwapOff, *curve)
 		<< std::endl;
 
+	std::vector<double> forwardPaymentTimes = { 1.0, 1.5, 2.0 };
+	std::vector<double> forwardAccrualFactors = { 0.5, 0.5, 0.5 };
+	double forwardStartTime = 0.5;
+
+	InterestRateSwap forwardSwap(
+		notional,
+		fixedRate,
+		forwardStartTime,
+		forwardPaymentTimes,
+		forwardAccrualFactors);
+
+	double forwardSwapPV = SwapPricer::presentValue(
+		forwardSwap,
+		*curve,
+		*curve);
+
+	double expectedPV = forwardSwap.notional()
+		* SwapPricer::annuity(forwardSwap, *curve)
+		* (SwapPricer::parRate(forwardSwap, *curve, *curve) - forwardSwap.fixedRate());
+
+	double error = std::abs(forwardSwapPV - expectedPV);
+
+	if (error < 1e-6)
+	{
+		std::cout
+			<< "Forward-starting IRS parity test passed.\n";
+	}
+	else
+	{
+		std::cerr
+			<< "Forward-starting IRS parity test FAILED.\n";
+		return 1;
+	}
+
+	double floatingPV = SwapPricer::floatingLegPV(
+		forwardSwap,
+		*curve,
+		*curve);
+
+	double expectedFloatingPV =
+		forwardSwap.notional()
+		* (curve->discount(forwardSwap.startTime())
+			- curve->discount(forwardSwap.maturity()));
+
+	double floatingError =
+		std::abs(floatingPV - expectedFloatingPV);
+
+	if (floatingError < 1e-6)
+	{
+		std::cout
+			<< "Forward-starting floating leg test passed.\n";
+	}
+	else
+	{
+		std::cerr
+			<< "Forward-starting floating leg test FAILED.\n";
+		return 1;
+	}
+
+	double pvSingle = SwapPricer::presentValue(
+		forwardSwap,
+		*curve);
+
+	double pvMulti =
+		SwapPricer::presentValue(
+			forwardSwap,
+			*curve,
+			*curve);
+
+	std::cout
+		<< std::fixed
+		<< std::setprecision(8)
+		<< "Single curve PV: "
+		<< pvSingle
+		<< "\n"
+		<< "Multi curve PV: "
+		<< pvMulti
+		<< std::endl;
+
 
 	return 0;
 }
