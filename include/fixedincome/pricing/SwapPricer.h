@@ -15,32 +15,36 @@ namespace fixedincome
 			const InterestRateSwap& swap,
 			const DiscountCurve& curve);
 
+
+
 		// single curve
 		static double floatingLegPV(
 			const InterestRateSwap& swap,
 			const DiscountCurve& curve);
 
-		// multi curve
-		static double floatingLegPV(
-			const InterestRateSwap& swap,
-			const DiscountCurve& discountCurve,
-			const DiscountCurve& projectionCurve);
-
 		// single curve
 		static double parRate(
 			const InterestRateSwap& swap,
 			const DiscountCurve& curve);
-
-		// multi curve
-		static double parRate(
-			const InterestRateSwap& swap,
-			const DiscountCurve& discountCurve,
-			const DiscountCurve& projectionCurve);
 
 		// single curve
 		static double presentValue(
 			const InterestRateSwap& swap,
 			const DiscountCurve& curve);
+
+
+
+		// multi curve
+		static double floatingLegPV(
+			const InterestRateSwap& swap,
+			const DiscountCurve& discountCurve,
+			const DiscountCurve& projectionCurve);
+
+		// multi curve
+		static double parRate(
+			const InterestRateSwap& swap,
+			const DiscountCurve& discountCurve,
+			const DiscountCurve& projectionCurve);
 
 		// multi curve
 		static double presentValue(
