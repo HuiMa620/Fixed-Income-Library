@@ -34,4 +34,30 @@ namespace fixedincome
 
 		return PV;
 	}
+
+
+
+	double CapFloorPricer::presentValue(
+		const CapFloor& instrument,
+		const DiscountCurve& discountCurve,
+		const DiscountCurve& projectionCurve,
+		const VolatilitySurface& volatilitySurface)
+	{
+		const auto& periods = instrument.periods();
+		std::vector<double> volatilities(periods.size());
+
+		for (std::size_t i = 0; i < periods.size(); ++i)
+		{
+			const auto& product = periods[i];
+			volatilities[i] = volatilitySurface.volatility(
+				product.startTime(),
+				product.strike());
+		}
+
+		return CapFloorPricer::presentValue(
+			instrument,
+			discountCurve,
+			projectionCurve,
+			volatilities);
+	}
 }

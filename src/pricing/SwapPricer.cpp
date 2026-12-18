@@ -72,7 +72,7 @@ namespace fixedincome
 		for (std::size_t i = 0; i < paymentTimes.size(); ++i)
 		{
 			double endTime = paymentTimes[i];
-			double startTime = 0.0;
+			double startTime = swap.startTime();
 
 			if (i != 0)
 			{

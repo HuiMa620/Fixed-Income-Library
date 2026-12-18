@@ -52,4 +52,21 @@ namespace fixedincome
 
 		return PV;
 	}
+
+	double CapletFloorletPricer::presentValue(
+		const CapletFloorlet& instrument,
+		const DiscountCurve& discountCurve,
+		const DiscountCurve& projectionCurve,
+		const VolatilitySurface& volatilitySurface)
+	{
+		double sigma = volatilitySurface.volatility(
+			instrument.startTime(),
+			instrument.strike());
+
+		return presentValue(
+			instrument,
+			discountCurve,
+			projectionCurve,
+			sigma);
+	}
 }

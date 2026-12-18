@@ -84,7 +84,7 @@ namespace fixedincome
 
 	double Black76::normalCDF(double x)
 	{
-		return 0.5 * std::erfc(-x / std::sqrt(2.0));
+		return 0.5 * std::erfc(- x / std::sqrt(2.0));
 	}
 
 	double Black76::d1(
